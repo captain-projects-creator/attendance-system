@@ -1,6 +1,6 @@
 // src/main/resources/static/auth-global.js
 (function () {
-  const API_BASE = 'http://localhost:8083/api';
+  const API_BASE = 'http://localhost:8084/api';
 
   async function authFetch(pathOrUrl, opts = {}) {
     const url =

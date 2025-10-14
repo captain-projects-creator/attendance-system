@@ -2,7 +2,7 @@
 // Assumes your login flow stores the JWT in localStorage key "token"
 // and optionally the role in localStorage key "role".
 
-const API_BASE = 'http://localhost:8083/api';
+const API_BASE = 'http://localhost:8084/api';
 
 document.addEventListener('DOMContentLoaded', () => {
   // small helpers

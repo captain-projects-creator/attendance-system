@@ -8,6 +8,31 @@
     <link rel="stylesheet" href="styles.css">
     <style>
         /* small inline additions for chart + calendar highlight */
+        button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 5px;
+  }
+
+  #btnLogin {
+    background-color: #007bff;
+    color: white;
+  }
+  #btnLogin:hover {
+    background-color: #0056b3;
+  }
+
+  #btnLogout {
+    background-color: #dc3545;
+    color: white;
+  }
+  #btnLogout:hover {
+    background-color: #b52a36;
+  }
         .calendar .cal-day.present { background: rgba(34,139,34,0.06); }
         .calendar .cal-day.absent { background: rgba(178,34,34,0.06); }
         .calendar .cal-day.leave { background: rgba(70,130,180,0.06); }

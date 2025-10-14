@@ -15,7 +15,7 @@ html,body{height:100%}
 body{
   margin:0;
   font-family: 'Poppins', Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  background: linear-gradient(180deg, #fff8f9 0%, var(--bg) 100%);
+  background-image: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
   color:var(--text);
   -webkit-font-smoothing:antialiased;
   padding:28px;
@@ -60,7 +60,7 @@ body{
   color:var(--muted);
 }
 
-.topbar { display:flex; justify-content:space-between; align-items:center; padding:18px 28px; background:linear-gradient(#fff,#ffecec); box-shadow:0 6px 20px rgba(0,0,0,0.05);}
+.topbar { display:flex; justify-content:space-between; align-items:center; padding:18px 28px;}
 .brand { font-weight:700; font-size:22px; color:#3a2b2b; }
 .user-controls { display:flex; align-items:center; gap:10px; }
 .card { background:rgba(255,255,255,0.9); border-radius:12px; padding:18px; box-shadow:0 6px 18px rgba(0,0,0,0.04); }
@@ -72,7 +72,7 @@ body{
 /* bulk actions */
 .bulk-actions{ margin-left:auto; display:flex; gap:8px; align-items:center; }
 .bulk-actions button{
-  background: linear-gradient(180deg,#000000,#000000);
+  background-image: linear-gradient(to top, #0ba360 0%, #3cba92 100%);
   border:none;
   color:white;
   padding:8px 12px;
