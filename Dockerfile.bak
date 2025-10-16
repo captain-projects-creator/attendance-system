@@ -1,0 +1,16 @@
+# Dockerfile
+FROM eclipse-temurin:17-jre-jammy
+
+WORKDIR /app
+
+# Copy any jar produced by Maven/Gradle into container as app.jar
+# Use a relative path and wildcard so it works with different jar names.
+COPY target/app.jar /app/app.jar
+
+ENV SERVER_PORT=${APP_PORT:-8087}
+ENV JAVA_TOOL_OPTIONS="-Djava.security.egd=file:/dev/./urandom"
+
+EXPOSE ${SERVER_PORT}
+
+ENTRYPOINT ["sh","-c","java -jar /app/app.jar --server.port=${SERVER_PORT}"]
+
