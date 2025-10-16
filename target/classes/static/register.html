@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>Register</title>
+    <style>
+        body{font-family:Inter,Arial;background:#fff6f7;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+        .card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 18px 40px rgba(0,0,0,0.06);width:420px}
+        input{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #eee}
+        button{width:100%;padding:10px;background:#ff8fa3;border:none;color:white;border-radius:8px;font-weight:700}
+        .small{font-size:13px;color:#666;margin-top:8px}
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Create account</h2>
+    <input id="fullName" placeholder="Full name" />
+    <input id="username" placeholder="Username" />
+    <input id="password" type="password" placeholder="Password" />
+    <button id="btnRegister">Register</button>
+    <div class="small">Have account? <a href="/login.html">Login</a></div>
+    <div id="msg" class="small"></div>
+</div>
+
+<script>
+    const API = '/api/auth';
+    document.getElementById('btnRegister').addEventListener('click', async () => {
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value;
+      const full = document.getElementById('fullName').value.trim();
+      try {
+        const res = await fetch(API + '/register', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ username: u, password: p, fullName: full })
+        });
+        if (!res.ok) {
+          const txt = await res.text();
+          document.getElementById('msg').textContent = txt || 'Register failed';
+          return;
+        }
+        document.getElementById('msg').textContent = 'Registered successfully. Redirecting to login...';
+        setTimeout(()=> window.location.href = '/login.html', 1200);
+      } catch(err) {
+        document.getElementById('msg').textContent = err.message;
+      }
+    });
+</script>
+</body>
+</html>

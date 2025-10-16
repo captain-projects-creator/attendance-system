@@ -1,5 +1,5 @@
 // auth.js - simple auth helper for frontend
-const API_BASE = 'http://localhost:8083/api';
+const API_BASE = 'http://localhost:8084/api';
 
 export async function authFetch(url, opts = {}) {
   // full URL resolution - allow passing relative '/api/...' or full

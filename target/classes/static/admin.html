@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Admin — Attendance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="admin.css">
+
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <h1>Admin Panel — Attendance</h1>
+        <div class="top-actions">
+            <button id="btnRefresh">Refresh</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="left">
+            <h2>Employees</h2>
+            <form id="employeeForm">
+                <input type="hidden" id="empId" />
+                <div class="row">
+                    <input id="empNumber" placeholder="Employee Number" required />
+                    <input id="empFirst" placeholder="First Name" required />
+                    <input id="empLast" placeholder="Last Name" />
+                </div>
+                <div class="row">
+                    <input id="empTeam" placeholder="Team" />
+                    <label><input id="empActive" type="checkbox" checked /> Active</label>
+                </div>
+                <div class="row">
+                    <button type="submit" id="saveBtn">Add Employee</button>
+                    <button type="button" id="cancelEdit" class="secondary">Cancel</button>
+                </div>
+            </form>
+
+            <div class="tableWrap">
+                <table id="employeesTable">
+                    <thead><tr><th></th><th>Employee</th><th>Team</th><th>Active</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="right">
+            <h2>Calendar</h2>
+            <div id="calendarWrap"></div>
+        </section>
+    </main>
+
+    <!-- modal -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="close" id="closeModal">✕</button>
+            <h3 id="modalTitle">Date</h3>
+            <div id="presentList">Loading…</div>
+        </div>
+    </div>
+</div>
+
+<!-- at bottom of body -->
+<script src="/auth-global.js" type="text/javascript"></script>
+<script src="/admin.js" type="text/javascript"></script>
+<script>
+    (function(){
+      const role = localStorage.getItem('role');
+      if (!role || role !== 'ROLE_ADMIN') {
+        // not admin -> go to login or index
+        alert('Admin access only. Redirecting.');
+        window.location.href = '/login.html';
+      }
+      // show logout link if needed
+    })();
+</script>
+
+</body>
+</html>
